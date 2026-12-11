@@ -1,108 +1,76 @@
 <!doctype html>
 <html lang="vi">
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-  <meta name="theme-color" content="#6d28d9">
-  <title>Bóng Bóng Đại Chiến — QR Fix v19</title>
-  <style>
-    :root{--ink:#17122b;--muted:#6b6680;--panel:rgba(255,255,255,.93);--primary:#6d28d9;--primary2:#ec4899;--ok:#16a34a;--danger:#e11d48;--warn:#f59e0b;--vol:.65}
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#fbcfe8 0,transparent 32%),radial-gradient(circle at 80% 0,#c4b5fd 0,transparent 35%),linear-gradient(150deg,#fff7ed,#f5f3ff 56%,#ecfeff);overscroll-behavior:none}
-    body{min-height:100dvh}.app{width:min(100%,960px);margin:auto;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.brand{font-weight:1000;letter-spacing:-.04em;font-size:clamp(22px,5vw,34px)}.badge{font-size:12px;font-weight:900;padding:7px 10px;border-radius:999px;background:#fff;color:var(--primary);box-shadow:0 8px 25px #4c1d9520}
-    .screen{display:none;animation:pop .24s ease}.screen.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}}
-    .card{background:var(--panel);border:1px solid #fff;box-shadow:0 20px 60px #312e8120;border-radius:26px;padding:clamp(18px,4vw,30px);backdrop-filter:blur(12px)}
-    .hero{text-align:center;padding:24px 8px 8px}.logo-ball{width:120px;height:120px;margin:0 auto 15px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 8%,#f9a8d4 9% 20%,#ec4899 45%,#9d174d 100%);box-shadow:inset -12px -18px 30px #50072466,0 18px 45px #ec489955;position:relative;animation:float 2.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}
-    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(31px,8vw,52px);line-height:.95;letter-spacing:-.055em;margin-bottom:12px}h2{font-size:clamp(25px,6vw,38px);letter-spacing:-.04em;margin-bottom:8px}.subtitle{color:var(--muted);line-height:1.55}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stack{display:grid;gap:12px}.field label{display:block;font-size:13px;font-weight:900;margin:0 0 7px 4px;color:#4c4661}.input,select,input[type=range]{width:100%}.input,select{border:2px solid #e9e5f3;background:#fff;border-radius:16px;padding:14px 15px;font:inherit;font-weight:750;color:var(--ink);outline:none}.input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 4px #8b5cf622}.room-input{text-transform:uppercase;letter-spacing:.2em;text-align:center}
-    button{border:0;font:inherit;font-weight:950;cursor:pointer;touch-action:manipulation}.btn{min-height:50px;border-radius:16px;padding:13px 18px;background:#eeeaf6;color:var(--ink);box-shadow:0 8px 22px #312e8114;transition:.15s transform,.15s opacity}.btn:active{transform:scale(.975)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.primary{color:white;background:linear-gradient(135deg,var(--primary),var(--primary2))}.btn.danger{color:white;background:linear-gradient(135deg,#e11d48,#fb7185)}.btn.ghost{background:#fff}.btn.small{min-height:40px;padding:9px 12px;font-size:14px}.btn.wide{width:100%}
-    .notice{padding:12px 14px;border-radius:14px;font-weight:750;line-height:1.4;background:#ede9fe;color:#5b21b6}.notice.error{background:#ffe4e6;color:#be123c}.notice.ok{background:#dcfce7;color:#166534}.hidden{display:none!important}
-    .room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.room-code{font-size:clamp(32px,10vw,66px);font-weight:1000;letter-spacing:.12em;color:var(--primary);line-height:1}.status-dot{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:var(--muted)}.status-dot:before{content:"";width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #22c55e22}
-    .host-grid{display:grid;grid-template-columns:minmax(250px,.8fr) 1.2fr;gap:16px}.qr-card{text-align:center;background:#fff;border-radius:22px;padding:16px;border:1px solid #ece8f5}.qr-wrap{width:224px;height:224px;margin:4px auto 12px;display:grid;place-items:center;border-radius:14px;background:#fff;overflow:hidden}.qr-wrap canvas,.qr-wrap img{display:block!important;max-width:100%;height:auto!important}.qr-loading{color:var(--muted);font-weight:850;font-size:14px}.join-link{font-size:12px;color:var(--muted);overflow-wrap:anywhere;background:#f8f7fb;border-radius:12px;padding:9px}.player-list{display:grid;gap:8px;max-height:310px;overflow:auto;padding-right:3px}.player-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:14px;background:#f8f7fb}.player-name{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player-meta{font-size:12px;color:var(--muted);font-weight:800}.empty{text-align:center;padding:36px 15px;color:var(--muted)}
-    .controls{margin-top:15px;padding:14px;border-radius:18px;background:#f8f7fb}.control-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}.volume-value{font-size:12px;font-weight:900;color:var(--muted);min-width:35px;text-align:right}
-    .wait{text-align:center;padding:30px 5px}.pulse{width:100px;height:100px;border-radius:50%;margin:15px auto 20px;background:linear-gradient(135deg,#a78bfa,#ec4899);box-shadow:0 0 0 0 #a78bfa66;animation:pulse 1.35s infinite}@keyframes pulse{70%{box-shadow:0 0 0 28px #a78bfa00}}
-    .game-card{position:relative;min-height:min(720px,calc(100dvh - 105px));overflow:hidden;text-align:center;display:flex;flex-direction:column;isolation:isolate}.game-card.danger-zone{animation:dangerFlash .35s infinite alternate}@keyframes dangerFlash{to{box-shadow:inset 0 0 60px #ef444480,0 20px 60px #312e8120}}
-    .game-hud{display:flex;justify-content:space-between;gap:10px;align-items:center;position:relative;z-index:5}.hud-pill{background:#f8f7fb;padding:9px 12px;border-radius:14px;font-weight:950}.timer{font-size:26px;color:var(--danger)}.combo{color:var(--primary)}
-    .arena{flex:1;min-height:390px;display:grid;place-items:center;position:relative;touch-action:none;user-select:none}.balloon{--size:150px;width:var(--size);height:calc(var(--size)*1.08);max-width:82vw;max-height:58vh;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 30% 22%,#fff 0 5%,#fbcfe8 6% 14%,#f472b6 32%,#db2777 68%,#831843 100%);box-shadow:inset -18px -24px 34px #50072455,0 25px 50px #db277744;position:relative;transition:width .06s linear,height .06s linear;will-change:width,height,transform}.balloon:after{content:"";position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #9d174d}.balloon.hit{animation:hit .12s ease}@keyframes hit{45%{transform:scale(.92)}100%{transform:scale(1)}}
-    .pressure{height:14px;border-radius:999px;background:#e9e5f3;overflow:hidden;margin-top:8px}.pressure>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15 62%,#ef4444);transition:width .08s linear}.tap-label{font-size:18px;font-weight:1000;margin-top:28px;color:var(--primary)}
-    .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#facc15;pointer-events:none;animation:spark .42s ease-out forwards;z-index:8}@keyframes spark{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
-    .warning{position:absolute;inset:auto 12px 18px;z-index:10;background:#fff1f2;color:#be123c;border:2px solid #fb7185;border-radius:16px;padding:10px;font-weight:1000;display:none}.warning.show{display:block;animation:shake .18s infinite alternate}@keyframes shake{to{transform:translateX(4px)}}
-    .durian{position:absolute;top:-130px;left:50%;transform:translateX(-50%);font-size:105px;z-index:20;filter:drop-shadow(0 15px 15px #0004);pointer-events:none}.durian.drop{animation:drop .7s cubic-bezier(.5,0,1,.5) forwards}@keyframes drop{to{top:48%;transform:translate(-50%,-30%) rotate(180deg)}}
-    .countdown{position:absolute;inset:0;display:none;place-items:center;background:#3b0764cc;color:#fff;font-size:min(34vw,190px);font-weight:1000;z-index:30}.countdown.show{display:grid;animation:countPop .6s ease}@keyframes countPop{from{transform:scale(.5);opacity:.1}}
-    .result{text-align:center}.result-emoji{font-size:85px;margin:4px}.leaderboard{display:grid;gap:8px;text-align:left;margin:18px 0}.rank{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;background:#f8f7fb;padding:11px;border-radius:14px}.rank strong{overflow:hidden;text-overflow:ellipsis}.rank span:last-child{font-weight:950;color:var(--primary)}
-    .toast{position:fixed;z-index:100;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#17122b;color:#fff;padding:12px 16px;border-radius:14px;font-weight:850;box-shadow:0 15px 45px #0004;transition:.25s;max-width:calc(100vw - 28px);text-align:center}.toast.show{transform:translate(-50%,0)}
-    @media(max-width:720px){.grid2,.host-grid{grid-template-columns:1fr}.host-grid{gap:12px}.room-head{align-items:center}.desktop-only{display:none}.game-card{padding:14px;min-height:calc(100dvh - 92px)}.qr-wrap{width:210px;height:210px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#241044">
+<title>Bóng Bóng Đại Chiến — Không giới hạn người chơi</title>
+<style>:root{--bg1:#180c38;--bg2:#421568;--pink:#ff3f91;--yellow:#ffd84d;--cyan:#42e8ff;--green:#4be38a;--danger:#ff4d55;--panel:rgba(255,255,255,.11);--line:rgba(255,255,255,.19);--text:#fff;--muted:#d9cff1;--vol:.65}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;background:#14082e;color:var(--text);overflow-x:hidden}body{min-height:100svh;background:radial-gradient(circle at 10% 10%,#5735ac 0,transparent 32%),radial-gradient(circle at 90% 20%,#c62f85 0,transparent 26%),linear-gradient(155deg,var(--bg1),var(--bg2));background-attachment:fixed}.app{width:min(100%,560px);min-height:100svh;margin:auto;position:relative;padding:14px 14px 26px}.screen{display:none;animation:screenIn .28s ease}.screen.active{display:block}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.brand{text-align:center;margin:22px 0 16px}.logo-balloon{font-size:72px;display:inline-block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3));animation:float 2.5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}h1{font-size:clamp(30px,9vw,46px);line-height:.94;margin:6px 0;background:linear-gradient(90deg,#fff,#ffe262,#ff87c5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 8px 28px rgba(255,63,145,.28)}h2{margin:0 0 7px;font-size:24px}.tagline{color:var(--muted);margin:8px auto;max-width:390px;font-size:14px}.version{display:inline-flex;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:#eae1ff;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.24);backdrop-filter:blur(16px);border-radius:24px;padding:17px;margin:12px 0}.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.row.wrap{flex-wrap:wrap}.grow{flex:1}.label{display:block;color:#eee5ff;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin:0 0 7px}.field{width:100%;border:1px solid var(--line);background:rgba(12,5,34,.47);color:#fff;border-radius:15px;padding:14px 15px;font-size:16px;outline:none;transition:.2s}.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(66,232,255,.16)}.room-input{text-transform:uppercase;letter-spacing:.2em;font-weight:900;text-align:center}.btn{appearance:none;border:0;border-radius:16px;padding:14px 16px;font:800 15px/1 inherit;color:#27103f;background:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .12s ease,filter .15s ease,opacity .15s;touch-action:manipulation}.btn:active{transform:scale(.965)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.primary{background:linear-gradient(135deg,var(--yellow),#ff9f40)}.btn.pink{background:linear-gradient(135deg,#ff75b8,var(--pink));color:#fff}.btn.cyan{background:linear-gradient(135deg,#84f5ff,var(--cyan))}.btn.green{background:linear-gradient(135deg,#8effbe,var(--green))}.btn.ghost{color:#fff;background:rgba(255,255,255,.1);border:1px solid var(--line);box-shadow:none}.btn.danger{background:linear-gradient(135deg,#ff858b,var(--danger));color:#fff}.btn.full{width:100%}.btn.icon{width:46px;height:46px;padding:0;display:grid;place-items:center}.btn.big{padding:17px 18px;font-size:17px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.divider{height:1px;background:var(--line);margin:15px 0}.statusbar{position:sticky;top:7px;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(14,6,38,.72);border:1px solid var(--line);border-radius:99px;backdrop-filter:blur(12px);font-size:12px;color:#e9e0ff}.dot{width:9px;height:9px;border-radius:50%;background:#aaa;box-shadow:0 0 12px currentColor}.dot.ok{background:var(--green);color:var(--green)}.dot.bad{background:var(--danger);color:var(--danger)}.dot.wait{background:var(--yellow);color:var(--yellow);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.38}}.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.top-title{text-align:center;flex:1}.room-code{font-size:32px;font-weight:1000;letter-spacing:.18em;color:var(--yellow);line-height:1}.subtle{color:var(--muted);font-size:13px}.host-badge{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 9px;background:rgba(255,216,77,.16);color:#ffe981;font-size:11px;font-weight:900}.counter{font-weight:1000;color:var(--cyan)}.qr-wrap{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center}.qr-box{width:160px;height:160px;border-radius:16px;background:white;padding:8px;display:grid;place-items:center;overflow:hidden}.qr-box canvas{max-width:100%;height:auto}.qr-info{font-size:13px;color:var(--muted);word-break:break-word}.player-list{display:grid;gap:8px;max-height:290px;overflow:auto;padding-right:2px}.player-card{display:grid;grid-template-columns:36px 1fr auto;gap:9px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1)}.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-weight:1000;background:linear-gradient(135deg,var(--cyan),#8b6dff);color:#211044}.player-name{font-weight:850;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player-meta{font-size:11px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:26px 8px}.host-actions{position:sticky;bottom:8px;z-index:12}.notice{padding:10px 12px;border-radius:13px;background:rgba(66,232,255,.11);border:1px solid rgba(66,232,255,.24);color:#c9f9ff;font-size:13px}.notice.warning{background:rgba(255,216,77,.12);border-color:rgba(255,216,77,.3);color:#fff2ae}.settings-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 12px) 19px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:35px}.volume-wrap{display:flex;gap:9px;align-items:center}.volume{width:100%;accent-color:var(--yellow)}.game-screen{min-height:calc(100svh - 28px);display:flex;flex-direction:column}.game-screen:not(.active){display:none}.game-hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.hud-pill{border-radius:15px;padding:9px 10px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:12px}.timer{font-size:29px;font-weight:1000;color:var(--yellow);font-variant-numeric:tabular-nums}.pressure{text-align:right;font-weight:1000}.arena{position:relative;flex:1;min-height:510px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:28px;margin-top:10px;background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.12),transparent 45%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;border:1px solid rgba(255,255,255,.12);touch-action:none;user-select:none}.arena.warning{animation:warn .32s infinite alternate;box-shadow:inset 0 0 90px rgba(255,50,70,.38)}@keyframes warn{to{background-color:rgba(255,45,67,.22)}}.balloon-wrap{position:relative;width:330px;height:400px;display:grid;place-items:center}.balloon{--p:0;width:calc(115px + var(--p)*1.72px);height:calc(142px + var(--p)*1.84px);max-width:300px;max-height:340px;border-radius:50% 50% 46% 46%;position:relative;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.92) 0 6%,rgba(255,255,255,.28) 7% 14%,transparent 15%),radial-gradient(circle at 50% 65%,#ff2a83,#ff63ab 60%,#c91768);box-shadow:inset -22px -25px 36px rgba(80,0,50,.26),0 30px 55px rgba(255,39,137,.28);transition:width .07s linear,height .07s linear,filter .1s;display:grid;place-items:center;cursor:pointer;touch-action:none}.balloon:after{content:"";position:absolute;bottom:-18px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #d92378}.balloon.pump{filter:brightness(1.25);transform:scale(.97)}.balloon.danger{animation:shake .11s infinite}.balloon.exploded{animation:explode .42s forwards}@keyframes shake{25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}@keyframes explode{70%{transform:scale(1.3);filter:brightness(2)}to{transform:scale(0);opacity:0}}.tap-label{text-align:center;font-size:18px;font-weight:1000;text-shadow:0 3px 12px rgba(0,0,0,.45);pointer-events:none}.combo{position:absolute;top:18%;font-size:28px;font-weight:1000;color:var(--yellow);opacity:0;transform:scale(.7)}.combo.show{animation:combo .42s ease}@keyframes combo{35%{opacity:1;transform:scale(1.18)}to{opacity:0;transform:translateY(-30px)}}.warning-copy{position:absolute;top:24px;left:12px;right:12px;text-align:center;font-weight:1000;color:#fff;text-shadow:0 3px 12px #c00;opacity:0;transform:translateY(-10px);transition:.15s}.warning-copy.show{opacity:1;transform:none}.durian{position:absolute;z-index:8;top:-180px;width:126px;height:126px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.4));pointer-events:none}.durian-fruit{width:126px;height:126px;display:grid;place-items:center;border-radius:48%;color:#3b2a08;font-size:42px;font-weight:1000;background:radial-gradient(circle at 35% 28%,#f4e66f 0 7%,transparent 8%),radial-gradient(circle,#a9bd35 0 48%,#617d18 70%);border:10px dashed #d8d45b;box-shadow:inset 0 -15px 24px rgba(38,60,2,.45);transform:rotate(-10deg)}.durian.fall{animation:durianFall .62s cubic-bezier(.4,.02,.9,.4) forwards}@keyframes durianFall{to{top:47%;transform:rotate(260deg) scale(1.15)}}.particle{position:absolute;z-index:5;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:particle .5s ease-out forwards}@keyframes particle{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}.ring{position:absolute;z-index:4;width:50px;height:50px;border:4px solid var(--cyan);border-radius:50%;pointer-events:none;animation:ring .42s ease-out forwards}@keyframes ring{to{transform:scale(2.7);opacity:0}}.countdown-overlay{position:fixed;z-index:100;inset:0;background:rgba(10,3,28,.86);display:none;place-items:center;backdrop-filter:blur(8px)}.countdown-overlay.show{display:grid}.countdown-number{font-size:min(45vw,210px);font-weight:1000;color:var(--yellow);filter:drop-shadow(0 12px 34px rgba(255,216,77,.38));animation:countPop .8s infinite}@keyframes countPop{from{transform:scale(.7);opacity:.3}55%{transform:scale(1.08);opacity:1}to{transform:scale(1)}}.leaderboard{display:grid;gap:8px}.rank{display:grid;grid-template-columns:34px 1fr 72px;gap:8px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.075)}.rank.me{outline:2px solid var(--cyan)}.rank.eliminated{opacity:.55}.bar{height:6px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;margin-top:5px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:inherit}.result-hero{text-align:center;padding:24px 10px}.result-icon{font-size:86px;filter:drop-shadow(0 12px 25px rgba(0,0,0,.25))}.result-title{font-size:34px;font-weight:1000;margin:4px 0}.toast{position:fixed;z-index:200;left:50%;bottom:24px;transform:translate(-50%,25px);width:min(calc(100% - 28px),500px);padding:13px 16px;border-radius:15px;background:#fff;color:#2b143d;font-weight:800;box-shadow:0 18px 55px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#ffdadc;color:#6e1019}.hidden{display:none!important}@media(max-width:420px){.app{padding:10px}.panel{padding:14px;border-radius:20px}.qr-wrap{grid-template-columns:126px 1fr}.qr-box{width:126px;height:126px}.balloon-wrap{width:310px}.arena{min-height:500px}.split{grid-template-columns:1fr}.split.keep{grid-template-columns:1fr 1fr}.btn{padding:13px 12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><div class="brand">🎈 Bóng Bóng Đại Chiến</div><div class="badge">QR FIX · v19</div></div>
+  <div class="statusbar"><span id="connectionDot" class="dot wait"></span><span id="connectionText" class="grow">Đang kết nối Firebase…</span><span class="version">Unlimited</span></div>
 
-  <main id="home" class="screen active">
-    <section class="card">
-      <div class="hero"><div class="logo-ball"></div><h1>Bơm nhanh.<br>Đừng ngừng tay!</h1><p class="subtitle">Tối đa 20 người chơi. Chạm liên tục để làm bóng nổ trước đối thủ.</p></div>
-      <div id="homeNotice" class="notice hidden"></div>
-      <div class="grid2">
-        <div class="stack">
-          <h3>Tạo phòng cho lớp</h3>
-          <div class="field"><label>Tên chủ phòng</label><input id="hostName" class="input" maxlength="24" value="Chủ phòng" autocomplete="nickname"></div>
-          <button id="createBtn" class="btn primary wide">✨ Tạo phòng + mã QR</button>
-        </div>
-        <div class="stack">
-          <h3>Tham gia phòng</h3>
-          <div class="field"><label>Tên người chơi</label><input id="playerName" class="input" maxlength="24" placeholder="Nhập tên của bạn" autocomplete="nickname"></div>
-          <div class="field"><label>Mã phòng</label><input id="roomInput" class="input room-input" maxlength="4" placeholder="ABCD" inputmode="text"></div>
-          <button id="joinBtn" class="btn wide">🎮 Vào phòng</button>
-        </div>
+  <section id="homeScreen" class="screen active">
+    <div class="brand"><div class="logo-balloon">🎈</div><h1>Bóng Bóng<br>Đại Chiến</h1><p class="tagline">Chạm thật nhanh, bơm bóng liên tục và né trái sầu riêng!</p><span class="version">Không giới hạn người chơi</span></div>
+    <div class="panel">
+      <label class="label" for="playerName">Tên của bạn</label>
+      <input id="playerName" class="field" maxlength="24" autocomplete="nickname" placeholder="Nhập tên người chơi">
+      <div class="divider"></div>
+      <button id="createRoomBtn" class="btn primary big full">👑 Tạo phòng + mã QR</button>
+      <div class="divider"></div>
+      <label class="label" for="roomCodeInput">Mã phòng</label>
+      <input id="roomCodeInput" class="field room-input" maxlength="6" autocomplete="off" placeholder="ABC123">
+      <button id="joinRoomBtn" class="btn pink big full" style="margin-top:10px">🎮 Tham gia phòng</button>
+      <p class="subtle" style="text-align:center;margin:11px 0 0">Phòng không có giới hạn số người. Chủ phòng bấm bắt đầu khi mọi người đã sẵn sàng.</p>
+    </div>
+    <div class="panel">
+      <div class="settings-grid">
+        <div><label class="label" for="homeMusic">Nhạc game</label><select id="homeMusic" class="field select"><option value="arcade">🎮 Arcade vui nhộn</option><option value="speed">⚡ Speed Rush</option><option value="show">🥁 Game Show</option><option value="party">🎉 Party</option><option value="final">🔥 Final Countdown</option></select></div>
+        <button id="homeMute" class="btn ghost icon" aria-label="Bật tắt âm thanh">🔊</button>
       </div>
-    </section>
-  </main>
+      <div class="volume-wrap" style="margin-top:12px"><span>🔈</span><input id="homeVolume" class="volume" type="range" min="0" max="100" value="65" aria-label="Âm lượng"><span>🔊</span></div>
+    </div>
+  </section>
 
-  <main id="host" class="screen">
-    <section class="card">
-      <div class="room-head"><div><div class="status-dot">Đang trực tuyến</div><div id="hostRoomCode" class="room-code">----</div><p class="subtitle">Học viên quét QR hoặc nhập mã phòng.</p></div><button id="hostBackBtn" class="btn ghost small">← Quay lại</button></div>
-      <div class="host-grid">
-        <div class="qr-card">
-          <div id="qrCode" class="qr-wrap"><span class="qr-loading">Đang tạo mã QR…</span></div>
-          <div id="joinLink" class="join-link"></div>
-          <div class="grid2" style="margin-top:10px"><button id="refreshQrBtn" class="btn small">↻ Tạo lại QR</button><button id="copyLinkBtn" class="btn small">⧉ Sao chép link</button></div>
-        </div>
-        <div>
-          <div class="room-head" style="margin-bottom:10px"><div><h3 style="margin-bottom:2px">Người chơi</h3><span id="playerCount" class="player-meta">0 / 20</span></div><button id="startBtn" class="btn primary" disabled>▶ Bắt đầu</button></div>
-          <div id="playerList" class="player-list"><div class="empty">Chưa có người chơi</div></div>
-          <div class="controls">
-            <div class="field"><label>Nhạc game</label><select id="musicSelect"><option value="arcade">🎮 Arcade</option><option value="rush">⚡ Speed Rush</option><option value="show">🥁 Game Show</option><option value="party">🎉 Party</option><option value="final">🔥 Final Countdown</option></select></div>
-            <div class="control-row"><button id="muteBtn" class="btn small">🔊</button><input id="hostVolume" type="range" min="0" max="100" value="65"><span id="hostVolLabel" class="volume-value">65%</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <section id="lobbyScreen" class="screen">
+    <div class="topbar"><button id="lobbyBack" class="btn ghost icon" aria-label="Quay lại">←</button><div class="top-title"><span id="roleBadge" class="host-badge">👑 Chủ phòng</span><div id="lobbyRoomCode" class="room-code">------</div></div><button id="lobbyMute" class="btn ghost icon" aria-label="Bật tắt âm thanh">🔊</button></div>
+    <div class="panel qr-wrap" id="qrPanel"><div id="qrBox" class="qr-box" aria-label="Mã QR tham gia phòng"></div><div class="qr-info"><b>Quét mã để vào phòng</b><div id="shareLink" style="margin:7px 0"></div><div class="row wrap"><button id="regenQrBtn" class="btn ghost">↻ Tạo lại QR</button><button id="copyLinkBtn" class="btn ghost">⧉ Sao chép link</button></div></div></div>
+    <div class="panel">
+      <div class="row"><div class="grow"><h2>Người chơi</h2><div class="subtle">Không giới hạn số người tham gia</div></div><div id="playerCount" class="counter">0 người</div></div>
+      <div class="divider"></div><div id="lobbyPlayerList" class="player-list"><div class="empty">Chưa có người chơi. Hãy chia sẻ mã QR!</div></div>
+    </div>
+    <div class="panel"><div class="settings-grid"><div><label class="label" for="lobbyMusic">Nhạc game</label><select id="lobbyMusic" class="field select"><option value="arcade">🎮 Arcade vui nhộn</option><option value="speed">⚡ Speed Rush</option><option value="show">🥁 Game Show</option><option value="party">🎉 Party</option><option value="final">🔥 Final Countdown</option></select></div><div></div></div><div class="volume-wrap" style="margin-top:12px"><span>🔈</span><input id="lobbyVolume" class="volume" type="range" min="0" max="100" value="65" aria-label="Âm lượng"><span>🔊</span></div></div>
+    <div id="hostLobbyActions" class="host-actions panel"><button id="startGameBtn" class="btn green big full">🚀 Bắt đầu trò chơi</button><p class="subtle" style="text-align:center;margin:9px 0 0">Chủ phòng có thể bắt đầu ngay khi có người chơi.</p></div>
+    <div id="guestLobbyNotice" class="notice hidden">⏳ Đã vào phòng. Chờ chủ phòng bắt đầu…</div>
+  </section>
 
-  <main id="waiting" class="screen">
-    <section class="card wait"><button id="playerBackBtn" class="btn ghost small" style="float:left">← Quay lại</button><div style="clear:both"></div><div class="pulse"></div><h2>Đã vào phòng <span id="waitingCode"></span></h2><p class="subtitle">Chờ chủ phòng bắt đầu. Khi thấy đếm ngược, hãy chuẩn bị chạm liên tục!</p><div id="waitingNotice" class="notice ok">✓ Kết nối thành công</div></section>
-  </main>
+  <section id="gameScreen" class="screen game-screen">
+    <div class="game-hud"><button id="gameBack" class="btn ghost icon" aria-label="Quay lại">←</button><div class="hud-pill" style="text-align:center"><div id="gameRoomCode" class="subtle">------</div><div id="timer" class="timer">45.0</div></div><div class="hud-pill pressure"><div>ÁP SUẤT</div><div><span id="pressureValue">0</span>%</div></div></div>
+    <div id="arena" class="arena"><div id="warningCopy" class="warning-copy">⚠️ BƠM NHANH LÊN! SẦU RIÊNG ĐANG RƠI!</div><div id="durian" class="durian"><div class="durian-fruit"><span>☠</span></div></div><div class="balloon-wrap"><div id="comboText" class="combo">COMBO ×1</div><div id="balloon" class="balloon" role="button" aria-label="Chạm để bơm bóng"><div class="tap-label">CHẠM<br>LIÊN TỤC!</div></div></div></div>
+    <div class="row" style="margin-top:9px"><div id="challengeText" class="notice grow">🔥 Không được dừng quá 1,35 giây!</div><button id="gameMute" class="btn ghost icon" aria-label="Bật tắt âm thanh">🔊</button></div>
+  </section>
 
-  <main id="game" class="screen">
-    <section id="gameCard" class="card game-card">
-      <div class="game-hud"><button id="gameBackBtn" class="btn ghost small">←</button><div class="hud-pill timer"><span id="timeLeft">45.0</span>s</div><div class="hud-pill combo">×<span id="combo">0</span></div><button id="gameMuteBtn" class="btn ghost small">🔊</button></div>
-      <div id="arena" class="arena" role="button" aria-label="Chạm liên tục để bơm bóng">
-        <div><div id="balloon" class="balloon"></div><div class="pressure"><i id="pressureBar"></i></div><div class="tap-label">CHẠM LIÊN TỤC!</div></div>
-        <div id="warning" class="warning">⚠️ Đừng dừng! Sầu riêng sắp rơi!</div><div id="durian" class="durian">🥭</div>
-      </div>
-      <div class="control-row" style="position:relative;z-index:6"><span>🔉</span><input id="gameVolume" type="range" min="0" max="100" value="65"><span id="gameVolLabel" class="volume-value">65%</span></div>
-      <div id="countdown" class="countdown">3</div>
-    </section>
-  </main>
+  <section id="spectatorScreen" class="screen">
+    <div class="topbar"><button id="spectatorBack" class="btn ghost icon">←</button><div class="top-title"><div class="subtle">PHÒNG</div><div id="spectatorRoomCode" class="room-code">------</div></div><button id="spectatorMute" class="btn ghost icon">🔊</button></div>
+    <div class="panel"><div class="row"><h2 class="grow">🏆 Xếp hạng trực tiếp</h2><div id="spectatorTimer" class="timer">45.0</div></div><div class="divider"></div><div id="liveLeaderboard" class="leaderboard"></div></div>
+    <div id="hostGameActions" class="panel"><div class="notice warning">Chủ phòng đang điều khiển trận đấu. Trận sẽ tự kết thúc khi có người làm nổ bóng hoặc hết giờ.</div><button id="hostEndBtn" class="btn danger full" style="margin-top:10px">■ Kết thúc trận</button></div>
+  </section>
 
-  <main id="results" class="screen"><section class="card result"><button id="resultBackBtn" class="btn ghost small" style="float:left">← Quay lại</button><div style="clear:both"></div><div id="resultEmoji" class="result-emoji">🏆</div><h2 id="resultTitle">Kết quả</h2><p id="resultText" class="subtitle"></p><div id="leaderboard" class="leaderboard"></div><div class="grid2"><button id="replayBtn" class="btn primary">↻ Chơi lại</button><button id="homeBtn" class="btn">⌂ Về trang đầu</button></div></section></main>
+  <section id="resultScreen" class="screen">
+    <div class="topbar"><button id="resultBack" class="btn ghost icon">←</button><div class="top-title"><span class="version">Kết quả</span></div><button id="resultMute" class="btn ghost icon">🔊</button></div>
+    <div class="panel result-hero"><div id="resultIcon" class="result-icon">🏆</div><div id="resultTitle" class="result-title">Chúc mừng!</div><div id="winnerName" style="font-size:22px;font-weight:900;color:var(--yellow)">—</div><p id="resultMessage" class="subtle">Bóng đã phát nổ trước tiên!</p></div>
+    <div class="panel"><h2>Bảng xếp hạng</h2><div class="divider"></div><div id="resultLeaderboard" class="leaderboard"></div></div>
+    <div id="resultHostActions" class="panel"><button id="replayBtn" class="btn primary big full">↻ Chơi lại</button><button id="resultHomeBtn" class="btn ghost full" style="margin-top:9px">⌂ Về trang chính</button></div>
+    <div id="resultGuestActions" class="panel hidden"><div class="notice">Chờ chủ phòng bấm “Chơi lại”, hoặc quay về trang chính.</div><button id="guestHomeBtn" class="btn ghost full" style="margin-top:9px">⌂ Về trang chính</button></div>
+  </section>
 </div>
-<div id="toast" class="toast"></div>
-<script>/* Inline QR encoder: Kazuhiko Arase, MIT; bundled from qrcode-terminal. */
-window.InlineQR=(function(){
-var __mods={
-0:function(module,exports,__req){
+<div id="countdownOverlay" class="countdown-overlay"><div id="countdownNumber" class="countdown-number">3</div></div>
+<div id="toast" class="toast" role="status"></div>
+<script>(function(g){
+const __modules={
+0:function(module,exports,__require){
 //---------------------------------------------------------------------
 // QRCode for JavaScript
 //
@@ -121,11 +89,11 @@ var __mods={
 // Modified to work in node for this project (and some refactoring)
 //---------------------------------------------------------------------
 
-var QR8bitByte = __req(1);
-var QRUtil = __req(3);
-var QRPolynomial = __req(4);
-var QRRSBlock = __req(7);
-var QRBitBuffer = __req(9);
+var QR8bitByte = __require(1);
+var QRUtil = __require(3);
+var QRPolynomial = __require(4);
+var QRRSBlock = __require(7);
+var QRBitBuffer = __require(9);
 
 function QRCode(typeNumber, errorCorrectLevel) {
 	this.typeNumber = typeNumber;
@@ -567,8 +535,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 },
-1:function(module,exports,__req){
-var QRMode = __req(2);
+1:function(module,exports,__require){
+var QRMode = __require(2);
 
 function QR8bitByte(data) {
 	this.mode = QRMode.MODE_8BIT_BYTE;
@@ -592,7 +560,7 @@ QR8bitByte.prototype = {
 module.exports = QR8bitByte;
 
 },
-2:function(module,exports,__req){
+2:function(module,exports,__require){
 module.exports = {
     MODE_NUMBER :       1 << 0,
     MODE_ALPHA_NUM :    1 << 1,
@@ -601,11 +569,11 @@ module.exports = {
 };
 
 },
-3:function(module,exports,__req){
-var QRMode = __req(2);
-var QRPolynomial = __req(4);
-var QRMath = __req(5);
-var QRMaskPattern = __req(6);
+3:function(module,exports,__require){
+var QRMode = __require(2);
+var QRPolynomial = __require(4);
+var QRMath = __require(5);
+var QRMaskPattern = __require(6);
 
 var QRUtil = {
 
@@ -876,8 +844,8 @@ var QRUtil = {
 module.exports = QRUtil;
 
 },
-4:function(module,exports,__req){
-var QRMath = __req(5);
+4:function(module,exports,__require){
+var QRMath = __require(5);
 
 function QRPolynomial(num, shift) {
 	if (num.length === undefined) {
@@ -945,7 +913,7 @@ QRPolynomial.prototype = {
 module.exports = QRPolynomial;
 
 },
-5:function(module,exports,__req){
+5:function(module,exports,__require){
 var QRMath = {
 
 	glog : function(n) {
@@ -992,7 +960,7 @@ for (var i = 0; i < 255; i++) {
 module.exports = QRMath;
 
 },
-6:function(module,exports,__req){
+6:function(module,exports,__require){
 module.exports = {
 	PATTERN000 : 0,
 	PATTERN001 : 1,
@@ -1005,8 +973,8 @@ module.exports = {
 };
 
 },
-7:function(module,exports,__req){
-var QRErrorCorrectLevel = __req(8);
+7:function(module,exports,__require){
+var QRErrorCorrectLevel = __require(8);
 
 function QRRSBlock(totalCount, dataCount) {
 	this.totalCount = totalCount;
@@ -1306,7 +1274,7 @@ QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
 module.exports = QRRSBlock;
 
 },
-8:function(module,exports,__req){
+8:function(module,exports,__require){
 module.exports = {
 	L : 1,
 	M : 0,
@@ -1316,7 +1284,7 @@ module.exports = {
 
 
 },
-9:function(module,exports,__req){
+9:function(module,exports,__require){
 function QRBitBuffer() {
 	this.buffer = [];
 	this.length = 0;
@@ -1357,71 +1325,148 @@ QRBitBuffer.prototype = {
 module.exports = QRBitBuffer;
 
 },
-};var __cache={};function __req(id){if(__cache[id])return __cache[id].exports;var m=__cache[id]={exports:{}};__mods[id](m,m.exports,__req);return m.exports;}
-return {QRCode:__req(0),QRErrorCorrectLevel:__req(8)};
-})();
+};
+const __cache={}; function __require(id){if(__cache[id])return __cache[id].exports;const m={exports:{}};__cache[id]=m;__modules[id](m,m.exports,__require);return m.exports;}
+g.EmbeddedQRCode=__require(0);
+})(window);
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>(() => {
 'use strict';
 const FIREBASE_CONFIG={apiKey:'AIzaSyCJp3ShckWLhryZJPM29WtgDNHxxud8v4o',authDomain:'game-bong-8d4a8.firebaseapp.com',databaseURL:'https://game-bong-8d4a8-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'game-bong-8d4a8',storageBucket:'game-bong-8d4a8.firebasestorage.app',messagingSenderId:'1002497292477',appId:'1:1002497292477:web:ec4e7990904df77b701fd4'};
-const MAX_PLAYERS=20,GAME_MS=45000,WARN_MS=700,LOSE_MS=1350;
-const $=id=>document.getElementById(id);const screens=[...document.querySelectorAll('.screen')];
-let db=null,auth=null,user=null,roomCode='',role='',playerKey='',roomRef=null,roomListener=null,playersListener=null,currentRoom=null;
-let pressure=0,combo=0,lastTap=0,gameStartedAt=0,gameActive=false,eliminated=false,raf=0,syncTimer=0,hostMonitor=0,countdownTimer=0;
-let audioCtx=null,masterGain=null,musicTimer=0,muted=false,volume=Number(localStorage.getItem('bb-volume')||65);
-function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));scrollTo(0,0)}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),2600)}
-function notice(id,msg,type='error'){const el=$(id);el.textContent=msg;el.className='notice '+type;el.classList.remove('hidden')}
-function cleanName(v){return String(v||'').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,24)}
-function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
-function joinUrl(code=roomCode){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',code);return u.toString()}
-async function initFirebase(){if(db&&user)return; if(!window.firebase)throw new Error('Không tải được Firebase SDK. Kiểm tra Internet rồi tải lại trang.');if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.database();await Promise.race([auth.signInAnonymously(),new Promise((_,r)=>setTimeout(()=>r(new Error('Firebase phản hồi quá chậm.')),12000))]);user=auth.currentUser;if(!user)throw new Error('Anonymous Authentication chưa được bật trong Firebase.');}
-function firebaseError(e){console.error(e);const m=String(e&&e.message||e);if(/permission/i.test(m))return 'Firebase từ chối quyền. Hãy kiểm tra Database Rules và Anonymous Authentication.';if(/network|fetch|timeout|chậm/i.test(m))return 'Không kết nối được Firebase. Kiểm tra Internet rồi thử lại.';return m}
-function stopListeners(){if(roomRef&&roomListener)roomRef.off('value',roomListener);if(roomRef&&playersListener)roomRef.child('players').off('value',playersListener);roomListener=playersListener=null}
-async function createRoom(){const name=cleanName($('hostName').value)||'Chủ phòng';$('createBtn').disabled=true;notice('homeNotice','Đang kết nối Firebase…','ok');try{await initFirebase();let made=false;for(let i=0;i<8&&!made;i++){const code=randomCode(),ref=db.ref('rooms/'+code);const tx=await ref.transaction(old=>old===null?{hostUid:user.uid,hostName:name,status:'waiting',createdAt:firebase.database.ServerValue.TIMESTAMP,maxPlayers:MAX_PLAYERS,music:'arcade',winner:null,players:{}}:undefined);if(tx.committed){roomCode=code;roomRef=ref;made=true}}if(!made)throw new Error('Chưa tạo được mã phòng duy nhất. Hãy thử lại.');role='host';sessionStorage.setItem('bb-host-'+roomCode,user.uid);openHost();}catch(e){notice('homeNotice',firebaseError(e));}finally{$('createBtn').disabled=false}}
-async function joinRoom(){const name=cleanName($('playerName').value),code=$('roomInput').value.trim().toUpperCase();if(!name)return notice('homeNotice','Vui lòng nhập tên người chơi.');if(!/^[A-Z2-9]{4}$/.test(code))return notice('homeNotice','Mã phòng gồm 4 ký tự.');$('joinBtn').disabled=true;notice('homeNotice','Đang vào phòng…','ok');try{await initFirebase();roomCode=code;roomRef=db.ref('rooms/'+code);playerKey=user.uid;const tx=await roomRef.transaction(room=>{if(!room||room.status!=='waiting')return;room.players=room.players||{};const existing=room.players[playerKey];if(!existing&&Object.keys(room.players).length>=MAX_PLAYERS)return;room.players[playerKey]={name,pressure:existing?.pressure||0,combo:0,eliminated:false,finished:false,joinedAt:existing?.joinedAt||firebase.database.ServerValue.TIMESTAMP,lastSeen:firebase.database.ServerValue.TIMESTAMP};return room});if(!tx.committed){const snap=await roomRef.once('value'),r=snap.val();if(!r)throw new Error('Không tìm thấy phòng.');if(r.status!=='waiting')throw new Error('Phòng đã bắt đầu hoặc đã kết thúc.');throw new Error('Phòng đã đủ 20 người chơi.');}role='player';roomRef.child('players/'+playerKey).onDisconnect().remove();openWaiting();}catch(e){notice('homeNotice',firebaseError(e));}finally{$('joinBtn').disabled=false}}
-function openHost(){$('hostRoomCode').textContent=roomCode;$('joinLink').textContent=joinUrl();show('host');generateQR();listenHost();}
-function listenHost(){stopListeners();roomRef=db.ref('rooms/'+roomCode);playersListener=s=>renderPlayers(s.val()||{});roomRef.child('players').on('value',playersListener);roomListener=s=>{const r=s.val();if(!r)return leaveToHome(false);currentRoom=r;$('musicSelect').value=r.music||'arcade';if(r.status==='countdown'||r.status==='playing')hostGameMonitor(r);if(r.status==='finished')showResults(r);};roomRef.on('value',roomListener)}
-function renderPlayers(players){const entries=Object.entries(players);$('playerCount').textContent=entries.length+' / '+MAX_PLAYERS;$('startBtn').disabled=entries.length<1;const box=$('playerList');box.replaceChildren();if(!entries.length){const e=document.createElement('div');e.className='empty';e.textContent='Chưa có người chơi';box.append(e);return}entries.sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0)).forEach(([id,p],i)=>{const row=document.createElement('div');row.className='player-row';const n=document.createElement('span');n.className='player-name';n.textContent=(i+1)+'. '+(p.name||'Người chơi');const m=document.createElement('span');m.className='player-meta';m.textContent=p.eliminated?'Đã thua':Math.round(p.pressure||0)+'%';row.append(n,m);box.append(row)})}
-function openWaiting(){$('waitingCode').textContent=roomCode;show('waiting');stopListeners();roomRef=db.ref('rooms/'+roomCode);roomListener=s=>{const r=s.val();if(!r){toast('Phòng đã đóng.');leaveToHome(false);return}currentRoom=r;if(r.status==='countdown')runCountdown(r.startAt||Date.now()+3000);else if(r.status==='playing')startPlayerGame(r.startAt||Date.now());else if(r.status==='finished')showResults(r);};roomRef.on('value',roomListener)}
-async function startMatch(){if(role!=='host')return;$('startBtn').disabled=true;try{const snap=await roomRef.child('players').once('value');if(snap.numChildren()<1)throw new Error('Cần ít nhất 1 người chơi.');const updates={status:'countdown',startAt:Date.now()+3400,winner:null,round:(currentRoom?.round||0)+1};Object.values(snap.val()||{}).forEach(()=>{});await roomRef.update(updates);const reset={};snap.forEach(c=>{reset[c.key+'/pressure']=0;reset[c.key+'/combo']=0;reset[c.key+'/eliminated']=false;reset[c.key+'/finished']=false});await roomRef.child('players').update(reset);}catch(e){toast(firebaseError(e));$('startBtn').disabled=false}}
-function runCountdown(startAt){show('game');resetLocalGame();const el=$('countdown');el.classList.add('show');clearInterval(countdownTimer);const tick=()=>{const n=Math.max(1,Math.ceil((startAt-Date.now())/1000));el.textContent=n;if(Date.now()>=startAt){clearInterval(countdownTimer);el.textContent='BƠM!';setTimeout(()=>el.classList.remove('show'),500);if(role==='player')startPlayerGame(startAt)}};tick();countdownTimer=setInterval(tick,120);}
-function startPlayerGame(startAt){if(gameActive)return;show('game');resetLocalGame();gameStartedAt=startAt;gameActive=true;lastTap=Date.now();startMusic();loopGame();}
-function resetLocalGame(){gameActive=false;eliminated=false;pressure=0;combo=0;lastTap=0;cancelAnimationFrame(raf);clearTimeout(syncTimer);$('pressureBar').style.width='0%';$('balloon').style.setProperty('--size','150px');$('combo').textContent='0';$('warning').classList.remove('show');$('gameCard').classList.remove('danger-zone');$('durian').classList.remove('drop');$('durian').style.top='-130px';}
-function tapBall(e){if(!gameActive||eliminated||role!=='player')return;e.preventDefault();unlockAudio();const now=Date.now(),gap=lastTap?now-lastTap:999;lastTap=now;combo=gap<260?Math.min(combo+1,99):1;const gain=1.05+Math.min(combo,20)*.045;pressure=Math.min(100,pressure+gain);$('combo').textContent=combo;updateBalloon();hitEffect(e);tone(220+combo*7,.035,'square',.045);if(navigator.vibrate)navigator.vibrate(8);scheduleSync();if(pressure>=100)finishPlayer();}
-function updateBalloon(){const size=150+Math.min(pressure,100)*1.7;$('balloon').style.setProperty('--size',size+'px');$('pressureBar').style.width=pressure+'%'}
-function hitEffect(e){const b=$('balloon');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');const r=$('arena').getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)-r.left,y=(e.clientY||r.top+r.height/2)-r.top;for(let i=0;i<7;i++){const s=document.createElement('i');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*120-60)+'px');s.style.setProperty('--y',(Math.random()*120-60)+'px');$('arena').append(s);setTimeout(()=>s.remove(),500)}}
-function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>{if(roomRef&&playerKey)roomRef.child('players/'+playerKey).update({pressure:Math.round(pressure*10)/10,combo,lastSeen:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})},120)}
-function loopGame(){if(!gameActive)return;const now=Date.now(),idle=now-lastTap,elapsed=now-gameStartedAt,left=Math.max(0,GAME_MS-elapsed);$('timeLeft').textContent=(left/1000).toFixed(1);if(idle>WARN_MS){$('warning').classList.add('show');$('gameCard').classList.add('danger-zone');pressure=Math.max(0,pressure-.11);updateBalloon()}else{$('warning').classList.remove('show');$('gameCard').classList.remove('danger-zone')}if(idle>LOSE_MS){eliminatePlayer('Bạn ngừng bơm quá lâu!');return}if(left<=0){finishByTime();return}raf=requestAnimationFrame(loopGame)}
-async function finishPlayer(){if(eliminated||!gameActive)return;gameActive=false;cancelAnimationFrame(raf);scheduleSync();tone(660,.3,'sine',.16);await roomRef.child('players/'+playerKey).update({pressure:100,finished:true,finishedAt:firebase.database.ServerValue.TIMESTAMP});await roomRef.child('winner').transaction(w=>w||{uid:playerKey,name:cleanName($('playerName').value)||'Người chơi',at:firebase.database.ServerValue.TIMESTAMP});}
-async function eliminatePlayer(reason){if(eliminated)return;eliminated=true;gameActive=false;cancelAnimationFrame(raf);$('durian').classList.add('drop');tone(75,.7,'sawtooth',.16);if(navigator.vibrate)navigator.vibrate([100,60,180]);setTimeout(async()=>{try{await roomRef.child('players/'+playerKey).update({eliminated:true,pressure:Math.round(pressure*10)/10,reason});}catch(e){}toast(reason);},650)}
-async function finishByTime(){gameActive=false;cancelAnimationFrame(raf);try{await roomRef.child('players/'+playerKey).update({pressure:Math.round(pressure*10)/10,finished:true,finishedAt:firebase.database.ServerValue.TIMESTAMP});}catch(e){}}
-function hostGameMonitor(r){if(r.status==='countdown')runCountdown(r.startAt);if(hostMonitor)return;hostMonitor=setInterval(async()=>{if(!roomRef)return;const snap=await roomRef.once('value'),room=snap.val();if(!room||!['countdown','playing'].includes(room.status)){clearInterval(hostMonitor);hostMonitor=0;return}if(room.status==='countdown'&&Date.now()>room.startAt)await roomRef.update({status:'playing'});const ps=Object.entries(room.players||{}),winner=room.winner;if(winner){await roomRef.update({status:'finished',finishedAt:firebase.database.ServerValue.TIMESTAMP});return}if(room.status==='playing'&&Date.now()-room.startAt>=GAME_MS){const ranked=ps.sort((a,b)=>(b[1].pressure||0)-(a[1].pressure||0));const top=ranked[0];await roomRef.update({status:'finished',finishedAt:firebase.database.ServerValue.TIMESTAMP,winner:top?{uid:top[0],name:top[1].name||'Người chơi',at:firebase.database.ServerValue.TIMESTAMP}:null});return}if(ps.length&&ps.every(([,p])=>p.eliminated)){await roomRef.update({status:'finished',finishedAt:firebase.database.ServerValue.TIMESTAMP});}},300)}
-function showResults(r){gameActive=false;cancelAnimationFrame(raf);stopMusic();show('results');const mine=r.winner&&r.winner.uid===playerKey;$('resultEmoji').textContent=r.winner?(role==='host'||mine?'🏆':'👏'):'💥';$('resultTitle').textContent=r.winner?'Người thắng: '+r.winner.name:'Trận đấu kết thúc';$('resultText').textContent=r.winner?'Bóng đã nổ! Chúc mừng người chiến thắng.':'Tất cả người chơi đã bị loại.';$('replayBtn').classList.toggle('hidden',role!=='host');const box=$('leaderboard');box.replaceChildren();Object.entries(r.players||{}).sort((a,b)=>(b[1].pressure||0)-(a[1].pressure||0)).forEach(([id,p],i)=>{const row=document.createElement('div');row.className='rank';const a=document.createElement('span');a.textContent=['🥇','🥈','🥉'][i]||'#'+(i+1);const n=document.createElement('strong');n.textContent=p.name||'Người chơi';const sc=document.createElement('span');sc.textContent=Math.round(p.pressure||0)+'%';row.append(a,n,sc);box.append(row)})}
-async function replay(){if(role!=='host'||!roomRef)return;try{const snap=await roomRef.child('players').once('value'),u={};snap.forEach(c=>{u[c.key+'/pressure']=0;u[c.key+'/combo']=0;u[c.key+'/eliminated']=false;u[c.key+'/finished']=false;u[c.key+'/reason']=null});await roomRef.child('players').update(u);await roomRef.update({status:'waiting',winner:null,startAt:null,finishedAt:null});clearInterval(hostMonitor);hostMonitor=0;openHost();toast('Đã đưa mọi người về sảnh.');}catch(e){toast(firebaseError(e))}}
-async function leaveToHome(confirmFirst=true){if(confirmFirst&&!confirm('Rời phòng và quay lại trang đầu?'))return;gameActive=false;cancelAnimationFrame(raf);clearInterval(hostMonitor);hostMonitor=0;clearInterval(countdownTimer);stopMusic();stopListeners();try{if(roomRef){if(role==='player'&&playerKey)await roomRef.child('players/'+playerKey).remove();else if(role==='host')await roomRef.remove();}}catch(e){}roomRef=null;roomCode='';role='';playerKey='';currentRoom=null;show('home');}
-function loadScript(src,ms=6500){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.async=true;const t=setTimeout(()=>{s.remove();rej(new Error('timeout'))},ms);s.onload=()=>{clearTimeout(t);res()};s.onerror=()=>{clearTimeout(t);s.remove();rej(new Error('load'))};document.head.append(s)})}
-async function ensureQrLib(){if(window.QRCode)return true;const urls=['https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js','https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'];for(const u of urls){try{await loadScript(u);if(window.QRCode)return true}catch(e){}}return false}
-function renderInlineQR(box,url){const Q=window.InlineQR;if(!Q||!Q.QRCode)throw new Error('Inline QR encoder unavailable');const qr=new Q.QRCode(-1,Q.QRErrorCorrectLevel.M);qr.addData(url);qr.make();const modules=qr.getModuleCount(),quiet=4,target=210,cell=Math.max(2,Math.floor(target/(modules+quiet*2))),size=(modules+quiet*2)*cell,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;canvas.setAttribute('aria-label','Mã QR vào phòng '+roomCode);const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#17122b';for(let row=0;row<modules;row++)for(let col=0;col<modules;col++)if(qr.isDark(row,col))ctx.fillRect((col+quiet)*cell,(row+quiet)*cell,cell,cell);box.replaceChildren(canvas);return true}
-async function generateQR(){const box=$('qrCode'),url=joinUrl();box.replaceChildren();const load=document.createElement('span');load.className='qr-loading';load.textContent='Đang tạo mã QR…';box.append(load);try{if(window.InlineQR){renderInlineQR(box,url);return}}catch(e){console.warn('Inline QR error',e)}try{if(await ensureQrLib()){box.replaceChildren();new QRCode(box,{text:url,width:210,height:210,colorDark:'#17122b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});setTimeout(()=>{if(!box.querySelector('canvas,img,svg'))remoteQr(box,url)},300);return}}catch(e){console.warn('QR CDN error',e)}remoteQr(box,url)}
-function remoteQr(box,url){box.replaceChildren();const img=new Image();img.width=210;img.height=210;img.alt='Mã QR vào phòng '+roomCode;img.referrerPolicy='no-referrer';img.onload=()=>{};img.onerror=()=>{box.replaceChildren();const f=document.createElement('div');f.className='notice error';f.textContent='Không tải được ảnh QR. Hãy bấm “Tạo lại QR” hoặc dùng nút “Sao chép link”.';box.append(f)};img.src='https://api.qrserver.com/v1/create-qr-code/?size=210x210&margin=8&data='+encodeURIComponent(url);box.append(img)}
-async function copyJoinLink(){try{await navigator.clipboard.writeText(joinUrl());toast('Đã sao chép link vào phòng.')}catch(e){prompt('Sao chép đường dẫn này:',joinUrl())}}
-function unlockAudio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();setVolume(volume)}
-function setVolume(v){volume=Math.max(0,Math.min(100,Number(v)));localStorage.setItem('bb-volume',volume);['hostVolume','gameVolume'].forEach(id=>$(id).value=volume);['hostVolLabel','gameVolLabel'].forEach(id=>$(id).textContent=Math.round(volume)+'%');if(masterGain)masterGain.gain.setTargetAtTime(muted?0:volume/100,audioCtx.currentTime,.02)}
-function toggleMute(){muted=!muted;['muteBtn','gameMuteBtn'].forEach(id=>$(id).textContent=muted?'🔇':'🔊');setVolume(volume);if(!muted)unlockAudio()}
-function tone(freq,dur=.08,type='sine',gain=.06){if(muted||volume===0)return;unlockAudio();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+dur)}
-function startMusic(){stopMusic();unlockAudio();const seqs={arcade:[262,330,392,523],rush:[330,440,494,659],show:[196,262,330,392],party:[294,370,440,587],final:[220,247,262,294]},key=currentRoom?.music||$('musicSelect').value||'arcade',seq=seqs[key]||seqs.arcade;let i=0;musicTimer=setInterval(()=>{if(gameActive)tone(seq[i++%seq.length],.1,'triangle',.025)},key==='rush'?150:230)}
-function stopMusic(){clearInterval(musicTimer);musicTimer=0}
-$('createBtn').addEventListener('click',createRoom);$('joinBtn').addEventListener('click',joinRoom);$('roomInput').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,''));
-$('startBtn').addEventListener('click',startMatch);$('refreshQrBtn').addEventListener('click',generateQR);$('copyLinkBtn').addEventListener('click',copyJoinLink);$('hostBackBtn').addEventListener('click',()=>leaveToHome(true));$('playerBackBtn').addEventListener('click',()=>leaveToHome(true));$('gameBackBtn').addEventListener('click',()=>leaveToHome(true));$('resultBackBtn').addEventListener('click',()=>leaveToHome(true));$('homeBtn').addEventListener('click',()=>leaveToHome(role==='host'));$('replayBtn').addEventListener('click',replay);
-$('arena').addEventListener('pointerdown',tapBall,{passive:false});$('arena').addEventListener('contextmenu',e=>e.preventDefault());
-$('musicSelect').addEventListener('change',e=>{if(role==='host'&&roomRef)roomRef.update({music:e.target.value});toast('Đã đổi nhạc game.')});
-['hostVolume','gameVolume'].forEach(id=>$(id).addEventListener('input',e=>{unlockAudio();setVolume(e.target.value)}));$('muteBtn').addEventListener('click',toggleMute);$('gameMuteBtn').addEventListener('click',toggleMute);setVolume(volume);
-window.addEventListener('beforeunload',()=>{if(role==='player'&&roomRef&&playerKey)roomRef.child('players/'+playerKey).onDisconnect().remove()});
-(async()=>{const code=new URLSearchParams(location.search).get('room');if(code){$('roomInput').value=code.toUpperCase().slice(0,4);$('playerName').focus();notice('homeNotice','Đã nhận mã phòng '+$('roomInput').value+'. Nhập tên rồi bấm Vào phòng.','ok')}})();
+const GAME_MS=45000,COUNTDOWN_MS=3200,WARN_MS=700,DURIAN_MS=1350,SYNC_MS=130;
+const $=id=>document.getElementById(id);
+const screens=['homeScreen','lobbyScreen','gameScreen','spectatorScreen','resultScreen'];
+const S={uid:null,roomCode:'',room:null,players:{},isHost:false,isPlayer:false,playerName:'',localPressure:0,combo:0,lastTap:0,lastSync:0,eliminated:false,gameActive:false,frame:0,hostWatch:0,countdownTimer:0,serverOffset:0,roomHandler:null,playersHandler:null,audio:null,musicTimer:0,musicStep:0,muted:false,volume:.65,music:'arcade',leaving:false};
+let db,auth,readyResolve;
+const ready=new Promise(r=>readyResolve=r);
+
+function toast(message,bad=false){const t=$('toast');t.textContent=message;t.className='toast'+(bad?' bad':'');requestAnimationFrame(()=>t.classList.add('show'));clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),3100)}
+function show(id){screens.forEach(x=>$(x).classList.toggle('active',x===id));window.scrollTo(0,0)}
+function cleanName(value){return String(value||'').trim().replace(/[<>]/g,'').slice(0,24)}
+function cleanCode(value){return String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)}
+function serverNow(){return Date.now()+S.serverOffset}
+function roomRef(code=S.roomCode){return db.ref('rooms/'+code)}
+function playersRef(code=S.roomCode){return db.ref('rooms/'+code+'/players')}
+function ownRef(){return db.ref('rooms/'+S.roomCode+'/players/'+S.uid)}
+function setConnection(kind,text){$('connectionDot').className='dot '+kind;$('connectionText').textContent=text}
+function setBusy(button,busy,label){button.disabled=busy;if(!button.dataset.label)button.dataset.label=button.textContent;button.textContent=busy?(label||'Đang xử lý…'):button.dataset.label}
+function randomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let out='';crypto.getRandomValues(new Uint32Array(6)).forEach(n=>out+=chars[n%chars.length]);return out}
+function savePrefs(){localStorage.setItem('bbdc-prefs',JSON.stringify({volume:S.volume,muted:S.muted,music:S.music,name:$('playerName').value}))}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('bbdc-prefs')||'{}');S.volume=Number.isFinite(p.volume)?Math.max(0,Math.min(1,p.volume)):.65;S.muted=!!p.muted;S.music=['arcade','speed','show','party','final'].includes(p.music)?p.music:'arcade';$('playerName').value=cleanName(p.name)}catch(e){}}
+function syncControls(){['homeVolume','lobbyVolume'].forEach(id=>$(id).value=Math.round(S.volume*100));['homeMusic','lobbyMusic'].forEach(id=>$(id).value=S.music);const icon=S.muted||S.volume===0?'🔇':'🔊';['homeMute','lobbyMute','gameMute','spectatorMute','resultMute'].forEach(id=>$(id).textContent=icon)}
+
+function initFirebase(){
+ try{
+  if(!window.firebase)throw new Error('Không tải được Firebase SDK. Kiểm tra Internet rồi tải lại trang.');
+  firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();auth=firebase.auth();
+  db.ref('.info/connected').on('value',snap=>setConnection(snap.val()===true?'ok':'wait',snap.val()===true?'Firebase đã kết nối':'Đang kết nối Firebase…'));
+  db.ref('.info/serverTimeOffset').on('value',snap=>{S.serverOffset=Number(snap.val())||0});
+  auth.onAuthStateChanged(user=>{if(user){S.uid=user.uid;readyResolve();setConnection('ok','Firebase đã kết nối')}});
+  auth.signInAnonymously().catch(e=>{setConnection('bad','Không thể đăng nhập Firebase');toast(firebaseMessage(e),true)});
+ }catch(e){setConnection('bad','Lỗi kết nối Firebase');toast(e.message,true)}
+}
+function firebaseMessage(error){const code=error&&error.code||'';if(code.includes('permission-denied'))return 'Firebase từ chối truy cập. Kiểm tra Database Rules và Anonymous Authentication.';if(code.includes('operation-not-allowed'))return 'Hãy bật Authentication → Anonymous trong Firebase.';if(code.includes('network'))return 'Mất kết nối mạng. Hãy kiểm tra Internet.';return (error&&error.message)||'Có lỗi Firebase. Vui lòng thử lại.'}
+async function ensureReady(){await Promise.race([ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Firebase kết nối quá lâu. Hãy tải lại trang.')),12000))])}
+
+async function createRoom(){
+ const btn=$('createRoomBtn');setBusy(btn,true,'Đang tạo phòng…');unlockAudio();
+ try{await ensureReady();let code,created=false;
+  for(let i=0;i<8&&!created;i++){code=randomCode();const result=await roomRef(code).transaction(current=>current===null?{hostUid:S.uid,status:'lobby',createdAt:firebase.database.ServerValue.TIMESTAMP,roundId:1,music:S.music,winner:null}:undefined);created=result.committed}
+  if(!created)throw new Error('Chưa tạo được mã phòng. Vui lòng thử lại.');
+  S.roomCode=code;S.isHost=true;S.isPlayer=false;S.playerName='';
+  await roomRef().child('hostOnline').set(true);roomRef().child('hostOnline').onDisconnect().remove();
+  attachRoom();enterLobby();toast('Đã tạo phòng '+code);
+ }catch(e){toast(firebaseMessage(e),true)}finally{setBusy(btn,false)}
+}
+async function joinRoom(){
+ const btn=$('joinRoomBtn'),name=cleanName($('playerName').value),code=cleanCode($('roomCodeInput').value);unlockAudio();
+ if(!name){toast('Hãy nhập tên của bạn.',true);$('playerName').focus();return}if(code.length<4){toast('Mã phòng chưa đúng.',true);$('roomCodeInput').focus();return}
+ setBusy(btn,true,'Đang vào phòng…');
+ try{await ensureReady();const snap=await roomRef(code).once('value');const room=snap.val();if(!room)throw new Error('Không tìm thấy phòng '+code+'.');if(room.status!=='lobby')throw new Error('Trận đã bắt đầu. Hãy chờ chủ phòng chơi lại.');
+  S.roomCode=code;S.isHost=room.hostUid===S.uid;S.isPlayer=!S.isHost;S.playerName=name;
+  if(S.isPlayer){const ref=ownRef();await ref.set({name,pressure:0,combo:0,eliminated:false,joinedAt:firebase.database.ServerValue.TIMESTAMP,lastTapAt:0,roundId:room.roundId||1});await ref.onDisconnect().remove()}
+  attachRoom();enterLobby();savePrefs();toast('Đã tham gia phòng '+code);
+ }catch(e){toast(firebaseMessage(e),true);resetSession(false)}finally{setBusy(btn,false)}
+}
+function attachRoom(){
+ detachRoom();const rr=roomRef(),pr=playersRef();
+ S.roomHandler=rr.on('value',snap=>{const room=snap.val();if(!room){if(!S.leaving){toast('Phòng đã đóng.',true);resetSession(true)}return}S.room=room;S.isHost=room.hostUid===S.uid;if(room.music&&room.music!==S.music){S.music=room.music;syncControls();if(S.gameActive)startMusic()}
+  updateRoleUi();routeRoomState(room)});
+ S.playersHandler=pr.on('value',snap=>{S.players=snap.val()||{};renderLobby();renderLeaderboards();if(S.isPlayer&&S.players[S.uid]&&S.players[S.uid].eliminated&&!S.eliminated)S.eliminated=true});
+}
+function detachRoom(){if(db&&S.roomCode){const rr=roomRef(),pr=playersRef();if(S.roomHandler)rr.off('value',S.roomHandler);if(S.playersHandler)pr.off('value',S.playersHandler)}S.roomHandler=null;S.playersHandler=null}
+function routeRoomState(room){
+ if(room.status==='lobby'){if(S.gameActive||!$('lobbyScreen').classList.contains('active'))enterLobby()}
+ else if(room.status==='playing'){if(!S.gameActive){S.isPlayer?beginPlayerRound(room):beginHostView(room)}else updateTimers(room)}
+ else if(room.status==='ended'){enterResults(room)}
+}
+function enterLobby(){stopRound();show('lobbyScreen');$('lobbyRoomCode').textContent=S.roomCode;$('gameRoomCode').textContent=S.roomCode;$('spectatorRoomCode').textContent=S.roomCode;updateRoleUi();renderLobby();renderQr();startLobbyMusic()}
+function updateRoleUi(){const host=S.isHost;$('roleBadge').textContent=host?'👑 Chủ phòng':'🎮 Người chơi';$('hostLobbyActions').classList.toggle('hidden',!host);$('guestLobbyNotice').classList.toggle('hidden',host);$('qrPanel').classList.toggle('hidden',!host);$('lobbyMusic').disabled=!host;$('hostGameActions').classList.toggle('hidden',!host);$('resultHostActions').classList.toggle('hidden',!host);$('resultGuestActions').classList.toggle('hidden',host)}
+function renderLobby(){
+ const entries=Object.entries(S.players).sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0));$('playerCount').textContent=entries.length+' người';const box=$('lobbyPlayerList');box.replaceChildren();
+ if(!entries.length){const e=document.createElement('div');e.className='empty';e.textContent='Chưa có người chơi. Hãy chia sẻ mã QR!';box.append(e);return}
+ entries.forEach(([uid,p],i)=>{const card=document.createElement('div');card.className='player-card';const av=document.createElement('div');av.className='avatar';av.textContent=String(i+1);const mid=document.createElement('div');const name=document.createElement('div');name.className='player-name';name.textContent=p.name||'Người chơi';const meta=document.createElement('div');meta.className='player-meta';meta.textContent=uid===S.uid?'Thiết bị này':'Đã sẵn sàng';mid.append(name,meta);const ok=document.createElement('div');ok.textContent='✅';card.append(av,mid,ok);box.append(card)})
+}
+function shareUrl(){const base=location.href.split('?')[0].split('#')[0];return base+'?room='+encodeURIComponent(S.roomCode)}
+function renderQr(){if(!S.isHost||!S.roomCode)return;const link=shareUrl();$('shareLink').textContent=link;const box=$('qrBox');box.replaceChildren();try{const qr=new window.EmbeddedQRCode(-1,1);qr.addData(link);qr.make();const count=qr.getModuleCount(),quiet=4,size=144,cell=size/(count+quiet*2),canvas=document.createElement('canvas'),ratio=Math.max(1,window.devicePixelRatio||1);canvas.width=size*ratio;canvas.height=size*ratio;canvas.style.width=size+'px';canvas.style.height=size+'px';const c=canvas.getContext('2d');c.scale(ratio,ratio);c.fillStyle='#fff';c.fillRect(0,0,size,size);c.fillStyle='#160b2c';for(let r=0;r<count;r++)for(let col=0;col<count;col++)if(qr.isDark(r,col))c.fillRect(Math.floor((col+quiet)*cell),Math.floor((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));box.append(canvas)}catch(e){const m=document.createElement('div');m.style.color='#421568';m.style.textAlign='center';m.textContent='Không tạo được QR. Dùng nút sao chép link.';box.append(m)}}
+async function copyLink(){try{await navigator.clipboard.writeText(shareUrl());toast('Đã sao chép link tham gia.')}catch(e){const ta=document.createElement('textarea');ta.value=shareUrl();document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();toast('Đã sao chép link tham gia.')}}
+
+async function startGame(){
+ if(!S.isHost||!S.room)return;unlockAudio();const btn=$('startGameBtn');setBusy(btn,true,'Đang bắt đầu…');
+ try{const snap=await playersRef().once('value');const players=snap.val()||{};if(!Object.keys(players).length)throw new Error('Hãy chờ ít nhất một người chơi vào phòng.');const startAt=serverNow()+COUNTDOWN_MS,roundId=(S.room.roundId||1)+1,updates={};
+  Object.keys(players).forEach(uid=>{const base='rooms/'+S.roomCode+'/players/'+uid+'/';updates[base+'pressure']=0;updates[base+'combo']=0;updates[base+'eliminated']=false;updates[base+'lastTapAt']=0;updates[base+'roundId']=roundId});
+  const base='rooms/'+S.roomCode+'/';updates[base+'status']='playing';updates[base+'startedAt']=startAt;updates[base+'endsAt']=startAt+GAME_MS;updates[base+'winner']=null;updates[base+'roundId']=roundId;updates[base+'music']=S.music;await db.ref().update(updates);
+ }catch(e){toast(firebaseMessage(e),true)}finally{setBusy(btn,false)}
+}
+function beginPlayerRound(room){stopRound();S.gameActive=true;S.localPressure=0;S.combo=0;S.lastTap=Number(room.startedAt)||serverNow();S.lastSync=0;S.eliminated=false;show('gameScreen');$('balloon').className='balloon';$('durian').className='durian';$('arena').classList.remove('warning');$('warningCopy').classList.remove('show');setPressure(0);showCountdown(room);startMusic();S.frame=requestAnimationFrame(gameLoop)}
+function beginHostView(room){stopRound();S.gameActive=true;show('spectatorScreen');showCountdown(room);startMusic();S.hostWatch=setInterval(hostMonitor,180);updateTimers(room);renderLeaderboards()}
+function showCountdown(room){clearInterval(S.countdownTimer);const overlay=$('countdownOverlay'),number=$('countdownNumber');const tick=()=>{const left=(Number(room.startedAt)||serverNow())-serverNow();if(left<=0){overlay.classList.remove('show');clearInterval(S.countdownTimer);if(S.isPlayer)S.lastTap=serverNow();playSfx('start');return}overlay.classList.add('show');number.textContent=String(Math.max(1,Math.ceil(left/1000)))};tick();S.countdownTimer=setInterval(tick,120)}
+function gameLoop(){if(!S.gameActive||!S.room||S.room.status!=='playing')return;const now=serverNow(),start=Number(S.room.startedAt)||now,end=Number(S.room.endsAt)||start+GAME_MS;updateTimerDisplay(Math.max(0,end-now),'timer');if(now>=start&&!S.eliminated){const idle=now-S.lastTap;$('arena').classList.toggle('warning',idle>WARN_MS);$('warningCopy').classList.toggle('show',idle>WARN_MS);$('balloon').classList.toggle('danger',idle>WARN_MS);if(idle>DURIAN_MS)durianLose()}
+ if(now>=end&&!S.eliminated){syncPlayer(true);S.gameActive=false}S.frame=requestAnimationFrame(gameLoop)}
+function updateTimers(room){const ms=Math.max(0,(Number(room.endsAt)||serverNow())-serverNow());updateTimerDisplay(ms,'spectatorTimer');if($('timer'))updateTimerDisplay(ms,'timer')}
+function updateTimerDisplay(ms,id){$(id).textContent=(ms/1000).toFixed(1)}
+function tapBalloon(event){
+ if(!S.gameActive||S.eliminated||!S.room||S.room.status!=='playing'||serverNow()<(Number(S.room.startedAt)||0))return;event.preventDefault();unlockAudio();const now=serverNow(),gap=now-S.lastTap;S.combo=gap<260?Math.min(35,S.combo+1):1;S.lastTap=now;const bonus=Math.min(1.8,S.combo*.055),mode=S.room.challenge||'';let gain=1.12+bonus;if(mode==='speed')gain*=1.35;if(mode==='wind')gain*=.8;S.localPressure=Math.min(100,S.localPressure+gain);setPressure(S.localPressure);tapFx(event,S.combo);playSfx('tap');if(navigator.vibrate)navigator.vibrate(S.combo>15?18:8);$('balloon').classList.add('pump');setTimeout(()=>$('balloon').classList.remove('pump'),65);if(now-S.lastSync>SYNC_MS||S.localPressure>=100)syncPlayer(S.localPressure>=100);if(S.localPressure>=100)claimWin()}
+function setPressure(value){const n=Math.max(0,Math.min(100,Number(value)||0));$('pressureValue').textContent=String(Math.round(n));$('balloon').style.setProperty('--p',n)}
+function tapFx(event,combo){const arena=$('arena'),rect=arena.getBoundingClientRect(),x=(event.clientX||rect.left+rect.width/2)-rect.left,y=(event.clientY||rect.top+rect.height/2)-rect.top,ring=document.createElement('i');ring.className='ring';ring.style.left=(x-25)+'px';ring.style.top=(y-25)+'px';arena.append(ring);setTimeout(()=>ring.remove(),500);for(let i=0;i<6;i++){const p=document.createElement('i');p.className='particle';p.style.left=x+'px';p.style.top=y+'px';p.style.background=i%2?'#ffd84d':'#42e8ff';p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--dy',(Math.random()*-100-20)+'px');arena.append(p);setTimeout(()=>p.remove(),550)}const ct=$('comboText');ct.textContent='COMBO ×'+combo;ct.classList.remove('show');void ct.offsetWidth;ct.classList.add('show')}
+function syncPlayer(force=false){if(!S.isPlayer||!S.roomCode||!S.uid)return;const now=serverNow();if(!force&&now-S.lastSync<SYNC_MS)return;S.lastSync=now;ownRef().update({pressure:Math.round(S.localPressure*10)/10,combo:S.combo,lastTapAt:firebase.database.ServerValue.TIMESTAMP,eliminated:S.eliminated}).catch(()=>{})}
+async function claimWin(){if(S.eliminated)return;S.gameActive=false;syncPlayer(true);$('balloon').classList.add('exploded');playSfx('win');try{await roomRef().transaction(room=>{if(!room||room.status!=='playing'||room.winner)return;room.status='ended';room.endedAt=firebase.database.ServerValue.TIMESTAMP;room.winner={uid:S.uid,name:S.playerName,pressure:100,reason:'burst'};return room})}catch(e){toast(firebaseMessage(e),true)}}
+function durianLose(){if(S.eliminated)return;S.eliminated=true;$('durian').classList.add('fall');$('balloon').classList.add('danger');playSfx('durian');if(navigator.vibrate)navigator.vibrate([120,60,180]);setTimeout(()=>{$('balloon').classList.add('exploded');syncPlayer(true);toast('Sầu riêng làm nổ bóng! Bạn đã bị loại.',true)},520)}
+async function hostMonitor(){if(!S.isHost||!S.room||S.room.status!=='playing')return;updateTimers(S.room);const entries=Object.entries(S.players);if(serverNow()>=(Number(S.room.endsAt)||Infinity)){await endByRanking('time');return}if(entries.length&&entries.every(([,p])=>p.eliminated)){await endByRanking('all-out')}}
+function sortedPlayers(){return Object.entries(S.players).map(([uid,p])=>({uid,...p})).sort((a,b)=>(Number(b.pressure)||0)-(Number(a.pressure)||0)||(Number(a.joinedAt)||0)-(Number(b.joinedAt)||0))}
+async function endByRanking(reason='manual'){if(!S.isHost)return;const list=sortedPlayers(),best=list.find(p=>!p.eliminated)||list[0]||null;clearInterval(S.hostWatch);try{await roomRef().transaction(room=>{if(!room||room.status!=='playing')return;room.status='ended';room.endedAt=firebase.database.ServerValue.TIMESTAMP;room.winner=best?{uid:best.uid,name:best.name||'Người chơi',pressure:Number(best.pressure)||0,reason}:null;return room})}catch(e){toast(firebaseMessage(e),true)}}
+function renderLeaderboards(){const list=sortedPlayers();renderBoard($('liveLeaderboard'),list);renderBoard($('resultLeaderboard'),list)}
+function renderBoard(box,list){if(!box)return;box.replaceChildren();if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Chưa có dữ liệu người chơi.';box.append(e);return}list.forEach((p,i)=>{const row=document.createElement('div');row.className='rank'+(p.uid===S.uid?' me':'')+(p.eliminated?' eliminated':'');const pos=document.createElement('div');pos.textContent=i<3?['🥇','🥈','🥉'][i]:String(i+1);const mid=document.createElement('div');const name=document.createElement('div');name.className='player-name';name.textContent=(p.name||'Người chơi')+(p.eliminated?' · đã bị loại':'');const bar=document.createElement('div');bar.className='bar';const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,Number(p.pressure)||0))+'%';bar.append(fill);mid.append(name,bar);const val=document.createElement('div');val.style.textAlign='right';val.style.fontWeight='900';val.textContent=Math.round(Number(p.pressure)||0)+'%';row.append(pos,mid,val);box.append(row)})}
+function enterResults(room){if($('resultScreen').classList.contains('active')&&S.room&&S.room.roundId===room.roundId)return;stopRound();show('resultScreen');renderLeaderboards();const w=room.winner;if(w){$('winnerName').textContent=w.name||'Người chơi';$('resultMessage').textContent=w.reason==='burst'?'Bóng đã phát nổ trước tiên!':w.reason==='time'?'Dẫn đầu khi hết thời gian!':w.reason==='manual'?'Dẫn đầu khi chủ phòng kết thúc trận!':'Người trụ lại xuất sắc nhất!';const mine=w.uid===S.uid;$('resultTitle').textContent=mine?'Bạn chiến thắng!':'Chúc mừng!';$('resultIcon').textContent=mine?'🎉':'🏆';playSfx(mine?'win':'result')}else{$('winnerName').textContent='Không có người thắng';$('resultTitle').textContent='Trận đấu kết thúc';$('resultIcon').textContent='🎈';$('resultMessage').textContent='Hãy chơi lại và bơm bóng nhanh hơn!'}updateRoleUi();startLobbyMusic()}
+async function replay(){if(!S.isHost)return;const btn=$('replayBtn');setBusy(btn,true,'Đang đặt lại…');try{const snap=await playersRef().once('value'),players=snap.val()||{},roundId=(S.room&&S.room.roundId||1)+1,updates={},base='rooms/'+S.roomCode+'/';updates[base+'status']='lobby';updates[base+'winner']=null;updates[base+'startedAt']=null;updates[base+'endsAt']=null;updates[base+'endedAt']=null;updates[base+'roundId']=roundId;Object.keys(players).forEach(uid=>{const p=base+'players/'+uid+'/';updates[p+'pressure']=0;updates[p+'combo']=0;updates[p+'eliminated']=false;updates[p+'lastTapAt']=0;updates[p+'roundId']=roundId});await db.ref().update(updates);toast('Phòng đã sẵn sàng cho ván mới.')}catch(e){toast(firebaseMessage(e),true)}finally{setBusy(btn,false)}}
+function stopRound(){S.gameActive=false;cancelAnimationFrame(S.frame);clearInterval(S.hostWatch);clearInterval(S.countdownTimer);S.frame=0;S.hostWatch=0;S.countdownTimer=0;$('countdownOverlay').classList.remove('show');stopMusic()}
+async function leaveRoom(confirmFirst=true){if(!S.roomCode){resetSession(true);return}if(confirmFirst&&!confirm(S.isHost?'Rời phòng sẽ đóng phòng cho mọi người. Tiếp tục?':'Bạn muốn rời phòng?'))return;S.leaving=true;stopRound();try{if(S.isHost)await roomRef().remove();else if(S.isPlayer){await ownRef().onDisconnect().cancel();await ownRef().remove()}}catch(e){}detachRoom();resetSession(true);S.leaving=false}
+function resetSession(goHome){stopRound();detachRoom();S.roomCode='';S.room=null;S.players={};S.isHost=false;S.isPlayer=false;S.playerName='';S.localPressure=0;S.combo=0;S.eliminated=false;if(goHome){show('homeScreen');startLobbyMusic()}}
+
+function unlockAudio(){try{if(!S.audio)S.audio=new(window.AudioContext||window.webkitAudioContext)();if(S.audio.state==='suspended')S.audio.resume()}catch(e){}}
+function tone(freq,duration=.07,type='sine',gain=.08,delay=0){if(!S.audio||S.muted||S.volume<=0)return;const at=S.audio.currentTime+delay,o=S.audio.createOscillator(),g=S.audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,at);g.gain.setValueAtTime(gain*S.volume,at);g.gain.exponentialRampToValueAtTime(.0001,at+duration);o.connect(g).connect(S.audio.destination);o.start(at);o.stop(at+duration)}
+function playSfx(kind){unlockAudio();if(kind==='tap'){tone(190+S.combo*7,.045,'square',.045);tone(360+S.combo*5,.04,'sine',.03,.02)}else if(kind==='start'){[330,440,660].forEach((f,i)=>tone(f,.15,'square',.08,i*.1))}else if(kind==='durian'){tone(95,.42,'sawtooth',.16);tone(52,.55,'square',.13,.12)}else if(kind==='win'){[523,659,784,1046].forEach((f,i)=>tone(f,.35,'triangle',.1,i*.12))}else if(kind==='result'){tone(392,.2,'triangle',.08);tone(523,.3,'triangle',.08,.15)}}
+const MUSIC={arcade:{tempo:155,wave:'square',notes:[262,330,392,523,392,330,294,392]},speed:{tempo:205,wave:'sawtooth',notes:[220,330,440,330,247,370,494,370]},show:{tempo:132,wave:'triangle',notes:[262,392,330,440,349,523,440,392]},party:{tempo:174,wave:'square',notes:[294,370,440,587,440,370,330,494]},final:{tempo:118,wave:'sawtooth',notes:[196,196,233,196,262,233,294,262]}};
+function startMusic(){stopMusic();unlockAudio();if(S.muted||S.volume===0)return;const cfg=MUSIC[S.music]||MUSIC.arcade,step=()=>{const fast=S.room&&S.room.status==='playing'&&Number(S.room.endsAt)-serverNow()<10000;const note=cfg.notes[S.musicStep++%cfg.notes.length];tone(note,.11,cfg.wave,.025);if(S.musicStep%2===0)tone(note/2,.09,'sine',.018);S.musicTimer=setTimeout(step,60000/(cfg.tempo*(fast?1.28:1)))};step()}
+function startLobbyMusic(){if(document.visibilityState==='visible'&&S.audio)startMusic()}
+function stopMusic(){clearTimeout(S.musicTimer);S.musicTimer=0}
+function setVolume(value){S.volume=Math.max(0,Math.min(1,Number(value)/100));syncControls();savePrefs();if(S.audio)startMusic()}
+function toggleMute(){S.muted=!S.muted;syncControls();savePrefs();unlockAudio();if(S.muted)stopMusic();else startMusic()}
+async function changeMusic(value,fromHost=false){S.music=value;syncControls();savePrefs();startMusic();if(fromHost&&S.isHost&&S.roomCode)try{await roomRef().child('music').set(value)}catch(e){toast(firebaseMessage(e),true)}}
+
+function bind(){
+ $('createRoomBtn').onclick=createRoom;$('joinRoomBtn').onclick=joinRoom;$('roomCodeInput').oninput=e=>e.target.value=cleanCode(e.target.value);$('roomCodeInput').onkeydown=e=>{if(e.key==='Enter')joinRoom()};$('playerName').onchange=savePrefs;
+ $('lobbyBack').onclick=()=>leaveRoom(true);$('gameBack').onclick=()=>leaveRoom(true);$('spectatorBack').onclick=()=>leaveRoom(true);$('resultBack').onclick=()=>leaveRoom(true);$('resultHomeBtn').onclick=()=>leaveRoom(true);$('guestHomeBtn').onclick=()=>leaveRoom(true);
+ $('regenQrBtn').onclick=renderQr;$('copyLinkBtn').onclick=copyLink;$('startGameBtn').onclick=startGame;$('balloon').addEventListener('pointerdown',tapBalloon,{passive:false});$('hostEndBtn').onclick=()=>endByRanking('manual');$('replayBtn').onclick=replay;
+ ['homeMute','lobbyMute','gameMute','spectatorMute','resultMute'].forEach(id=>$(id).onclick=toggleMute);['homeVolume','lobbyVolume'].forEach(id=>$(id).oninput=e=>setVolume(e.target.value));$('homeMusic').onchange=e=>changeMusic(e.target.value,false);$('lobbyMusic').onchange=e=>changeMusic(e.target.value,true);
+ document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.gameActive&&S.isPlayer&&!S.eliminated)durianLose();else if(!document.hidden&&!S.musicTimer)startMusic()});window.addEventListener('beforeunload',()=>{stopRound()});
+}
+function init(){loadPrefs();syncControls();bind();const q=new URLSearchParams(location.search).get('room');if(q){$('roomCodeInput').value=cleanCode(q);setTimeout(()=>$('playerName').focus(),250)}initFirebase()}
+init();
+})();
 </script>
 </body>
 </html>
